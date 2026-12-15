@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a32">
+  <title>UED — User Email Desk</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="UED ホーム"><span class="brand-mark">U</span><span><b>UED</b><small>User Email Desk</small></span></a>
+      <div class="top-actions"><span id="account-label" class="muted"></span><button id="signout" class="button ghost hidden">ログアウト</button></div>
+    </header>
+
+    <main>
+      <section id="auth-view" class="auth-layout">
+        <div class="hero">
+          <div class="eyebrow">PRIVATE COMMUNICATION PLATFORM</div>
+          <h1>必要な連絡を、<br>ひとつの場所に。</h1>
+          <p>UEDは、メンバー間の連絡と外部メールの受信・送信をまとめて管理するメールデスクです。</p>
+          <div class="hero-points"><span>● メンバー限定</span><span>● メッセージ管理</span><span>● 添付ファイル対応準備</span></div>
+        </div>
+        <section class="panel auth-panel">
+          <h2>UEDにログイン</h2>
+          <p class="muted">利用許可を受けたアカウントでログインしてください。</p>
+          <form id="login-form">
+            <label>ログイン用メールアドレス（学校のアドレス以外を推奨）<input id="login-email" type="email" autocomplete="username" required placeholder="登録済みメールアドレス"></label>
+            <label>パスワード<input id="login-password" type="password" autocomplete="current-password" required placeholder="パスワード"></label>
+            <button class="button primary full" type="submit">ログイン</button>
+          </form>
+          <div id="auth-message" class="message" role="status"></div>
+          <p class="fineprint">アカウントの新規作成は管理者からの招待制です。</p>
+        </section>
+      </section>
+
+      <section id="app-view" class="app-layout hidden">
+        <aside class="sidebar panel">
+          <button id="compose-open" class="button primary full">＋ 新規メッセージ</button>
+          <nav class="nav">
+            <button class="nav-item active" data-folder="inbox">受信トレイ <span id="inbox-count"></span></button>
+            <button class="nav-item" data-folder="sent">UED送信済み</button>
+            <button class="nav-item" data-folder="external-inbox">外部メール受信</button>
+            <button class="nav-item" data-folder="external-sent">外部メール送信済み</button>
+            <button class="nav-item" data-folder="starred">スター付き</button>
+            <button class="nav-item" data-folder="drafts">下書き</button>
+            <button class="nav-item" data-folder="trash">ゴミ箱</button>
+          </nav>
+          <div class="sidebar-bottom"><div class="eyebrow">YOUR UED ID</div><div id="ued-address" class="address">—</div><div class="eyebrow" style="margin-top:14px">EXTERNAL MAILBOX</div><div id="external-address" class="address">未設定</div><div class="fineprint">外部メールアドレスは管理者がメール事業者で設定したものです。利用できる範囲は事業者の制限に従います。</div></div>
+        </aside>
+
+        <section class="content panel">
+          <div class="content-head">
+            <div><div class="eyebrow">MAILBOX</div><h2 id="folder-title">受信トレイ</h2></div>
+            <input id="search" class="search" type="search" placeholder="メッセージを検索">
+          </div>
+          <div id="list-status" class="muted list-status">読み込み中…</div>
+          <div id="message-list" class="message-list"></div>
+        </section>
+
+        <section id="reader" class="reader panel">
+          <div class="empty-reader"><div class="empty-icon">✉</div><h3>メッセージを選択</h3><p>一覧からメッセージを選ぶと、ここに内容が表示されます。</p></div>
+        </section>
+      </section>
+    </main>
+    <footer>UED <span>•</span> Private Communication Platform</footer>
+  </div>
+
+  <dialog id="compose-dialog" class="dialog">
+    <form id="compose-form" method="dialog">
+      <div class="dialog-head"><div><div class="eyebrow">NEW MESSAGE</div><h2>新規メッセージ</h2></div><button type="button" id="compose-close" class="icon-button" aria-label="閉じる">×</button></div>
+      <label>送信先の種類<select id="compose-kind"><option value="internal">UEDメンバー</option><option value="external">外部メールアドレス</option></select></label>
+      <label id="compose-to-label">宛先（UED ID）<input id="compose-to" required placeholder="例：member_01"></label>
+      <label>件名<input id="compose-subject" maxlength="180" required placeholder="件名"></label>
+      <label>本文<textarea id="compose-body" rows="9" maxlength="30000" required placeholder="メッセージを入力"></textarea></label>
+      <div id="compose-status" class="message" role="status"></div>
+      <div class="dialog-actions"><button type="button" id="save-draft" class="button ghost">下書き保存</button><button type="submit" class="button primary" id="compose-send">送信</button></div>
+    </form>
+  </dialog>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+# The inbound provider webhook uses Svix signature verification in code instead of a Supabase JWT.
+[functions.resend-inbound-webhook]
+verify_jwt = false
+
+# Outbound requests must include a valid signed-in Supabase user JWT.
+[functions.send-external-email]
+verify_jwt = true
