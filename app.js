@@ -73,7 +73,6 @@ async function openMessage(id){
 }
 function emptyReader(){return `<div class="empty-reader"><div class="empty-icon">✉</div><h3>メッセージを選択</h3><p>一覧からメッセージを選ぶと、ここに内容が表示されます。</p></div>`;}
 function openCompose(seed={}){
-  $("compose-kind").value=seed.kind||"internal";
   $("compose-to").value=seed.to||"";
   $("compose-subject").value=seed.subject||"";
   $("compose-body").value=seed.body||"";
@@ -91,7 +90,7 @@ async function saveMessage(asDraft){
   const body=$("compose-body").value.trim();
   if(!asDraft&&(!address||!subject||!body))throw new Error("宛先・件名・本文を入力してください。");
   let recipient_id=null;
-  if(address)recipient_id=await recipientId(address);
+  if(!asDraft && address)recipient_id=await recipientId(address);
   if(!asDraft&&!recipient_id)throw new Error("宛先のユーザーIDを確認できません。");
   const payload={sender_id:state.user.id,recipient_id,subject,body,is_draft:asDraft};
   const {error}=await supabase.from("messages").insert(payload);
