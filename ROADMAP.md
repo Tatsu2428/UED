@@ -1,4 +1,4 @@
-# UED development status
+# kisaku-Mail development status
 
 ## Implemented in source
 - [x] Responsive desktop/mobile layout
@@ -29,3 +29,7 @@
 - [ ] Automated backups and restore drills
 - [ ] Independent RLS and Edge Function security review
 - [ ] Accessible keyboard navigation and deeper mobile testing
+
+- [ ] Select and register the custom email domain (adult account holder if required)
+- [ ] Add provider DNS records (MX, SPF, DKIM, DMARC) and verify the domain
+- [ ] Assign each user an address at the verified domain
