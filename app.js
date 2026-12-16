@@ -78,6 +78,30 @@ function openCompose(seed={}){
   $("compose-body").value=seed.body||"";
   showMessage($("compose-status"),"");$("compose-dialog").showModal();
 }
+let recipientSearchSequence=0;
+async function searchRecipients(term){
+  const sequence=++recipientSearchSequence;
+  const query=term.trim();
+  const list=$("recipient-options");
+  list.replaceChildren();
+  if(query.length<2)return;
+  const [byId,byName]=await Promise.all([
+    supabase.from("profiles").select("ued_address,display_name").ilike("ued_address",`%${query}%`).eq("disabled",false).limit(8),
+    supabase.from("profiles").select("ued_address,display_name").ilike("display_name",`%${query}%`).eq("disabled",false).limit(8)
+  ]);
+  if(sequence!==recipientSearchSequence)return;
+  if(byId.error||byName.error)return;
+  const matches=new Map();
+  [...(byId.data||[]),...(byName.data||[])].forEach(user=>{
+    if(user.ued_address!==state.profile?.ued_address)matches.set(user.ued_address,user);
+  });
+  for(const user of matches.values()){
+    const option=document.createElement("option");
+    option.value=user.ued_address;
+    option.label=user.display_name||user.ued_address;
+    list.append(option);
+  }
+}
 async function recipientId(address){
   const {data,error}=await supabase.rpc("ued_find_recipient",{address:address.trim().toLowerCase()});
   if(error)throw error;
@@ -113,6 +137,7 @@ $("login-form").addEventListener("submit",async e=>{
 $("signout").onclick=async()=>{await supabase.auth.signOut();state.user=null;state.profile=null;setView(false);};
 $("compose-open").onclick=()=>openCompose();
 $("compose-close").onclick=()=>$("compose-dialog").close();
+$("compose-to").addEventListener("input",e=>searchRecipients(e.target.value));
 $("compose-form").addEventListener("submit",async e=>{e.preventDefault();try{await saveMessage(false);}catch(err){showMessage($("compose-status"),err.message);}});
 $("save-draft").onclick=async()=>{try{await saveMessage(true);}catch(err){showMessage($("compose-status"),err.message);}};
 document.querySelectorAll(".nav-item").forEach(el=>el.addEventListener("click",async()=>{document.querySelectorAll(".nav-item").forEach(x=>x.classList.remove("active"));el.classList.add("active");state.folder=el.dataset.folder;state.selected=null;$("reader").innerHTML=emptyReader();await loadMessages();}));
