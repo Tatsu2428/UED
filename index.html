@@ -19,14 +19,14 @@
         <div class="hero">
           <div class="eyebrow">PRIVATE COMMUNICATION PLATFORM</div>
           <h1>必要な連絡を、<br>ひとつの場所に。</h1>
-          <p>kisaku-Mailは、独自ドメインを使ったメールの送受信を管理するメールサービスです。</p>
-          <div class="hero-points"><span>● メンバー限定</span><span>● メッセージ管理</span><span>● 添付ファイル対応準備</span></div>
+          <p>kisaku-Mailは、アプリ内の登録ユーザー同士でメッセージを送受信できるプライベートメールアプリです。</p>
+          <div class="hero-points"><span>● メンバー限定</span><span>● メッセージ管理</span><span>● ユーザー限定</span></div>
         </div>
         <section class="panel auth-panel">
           <h2>kisaku-Mailにログイン</h2>
           <p class="muted">利用許可を受けたアカウントでログインしてください。</p>
           <form id="login-form">
-            <label>ログイン用メールアドレス（学校のアドレス以外を推奨）<input id="login-email" type="email" autocomplete="username" required placeholder="登録済みメールアドレス"></label>
+            <label>ログイン用メールアドレス<input id="login-email" type="email" autocomplete="username" required placeholder="登録済みメールアドレス"></label>
             <label>パスワード<input id="login-password" type="password" autocomplete="current-password" required placeholder="パスワード"></label>
             <button class="button primary full" type="submit">ログイン</button>
           </form>
@@ -41,13 +41,11 @@
           <nav class="nav">
             <button class="nav-item active" data-folder="inbox">受信トレイ <span id="inbox-count"></span></button>
             <button class="nav-item" data-folder="sent">送信済み</button>
-            <button class="nav-item" data-folder="external-inbox">外部メール受信</button>
-            <button class="nav-item" data-folder="external-sent">外部メール送信済み</button>
             <button class="nav-item" data-folder="starred">スター付き</button>
             <button class="nav-item" data-folder="drafts">下書き</button>
             <button class="nav-item" data-folder="trash">ゴミ箱</button>
           </nav>
-          <div class="sidebar-bottom"><div class="eyebrow">YOUR ユーザーID</div><div id="ued-address" class="address">—</div><div class="eyebrow" style="margin-top:14px">EXTERNAL MAILBOX</div><div id="external-address" class="address">未設定</div><div class="fineprint">外部メールアドレスは管理者がメール事業者で設定したものです。利用できる範囲は事業者の制限に従います。</div></div>
+          <div class="sidebar-bottom"><div class="eyebrow">YOUR ユーザーID</div><div id="ued-address" class="address">—</div><div class="fineprint">このアプリ内の登録ユーザー同士でメッセージを送受信できます。</div></div>
         </aside>
 
         <section class="content panel">
@@ -64,13 +62,13 @@
         </section>
       </section>
     </main>
-    <footer>UED <span>•</span> Private Communication Platform</footer>
+    <footer>kisaku-Mail <span>•</span> Private Messaging</footer>
   </div>
 
   <dialog id="compose-dialog" class="dialog">
     <form id="compose-form" method="dialog">
       <div class="dialog-head"><div><div class="eyebrow">NEW MESSAGE</div><h2>新規メッセージ</h2></div><button type="button" id="compose-close" class="icon-button" aria-label="閉じる">×</button></div>
-      <label>送信先の種類<select id="compose-kind"><option value="internal">UEDメンバー</option><option value="external">外部メールアドレス</option></select></label>
+      <label>送信先の種類<select id="compose-kind"><option value="internal">kisaku-Mailユーザー</option></select></label>
       <label id="compose-to-label">宛先（ユーザーID）<input id="compose-to" required placeholder="例：member_01"></label>
       <label>件名<input id="compose-subject" maxlength="180" required placeholder="件名"></label>
       <label>本文<textarea id="compose-body" rows="9" maxlength="30000" required placeholder="メッセージを入力"></textarea></label>
