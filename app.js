@@ -8,7 +8,7 @@ const supabase = configured ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : nu
 
 const $ = (id) => document.getElementById(id);
 const state = { user:null, profile:null, externalMailbox:null, folder:"inbox", messages:[], selected:null, query:"" };
-const folderNames = {inbox:"UED受信トレイ",sent:"UED送信済み",starred:"スター付き",drafts:"下書き",trash:"ゴミ箱","external-inbox":"外部メール受信","external-sent":"外部メール送信済み"};
+const folderNames = {inbox:"受信トレイ",sent:"送信済み",starred:"スター付き",drafts:"下書き",trash:"ゴミ箱","external-inbox":"外部メール受信","external-sent":"外部メール送信済み"};
 
 function showMessage(el, text, ok=false){ el.textContent=text; el.classList.toggle("ok",ok); }
 function escapeHtml(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
@@ -90,7 +90,7 @@ async function openMessage(id){
   }
   if(state.folder==="inbox"&&!m.read_at){const {error}=await supabase.from("messages").update({read_at:new Date().toISOString()}).eq("id",id);if(!error)m.read_at=new Date().toISOString();}
   renderList();
-  $("reader").innerHTML=`<div class="reader-head"><div class="eyebrow">UED MESSAGE</div><h2>${escapeHtml(m.subject||"(件名なし)")}</h2><div class="reader-meta">差出人：${escapeHtml(m.sender?.display_name||m.sender?.ued_address||"")}<br>宛先：${escapeHtml(m.recipient?.display_name||m.recipient?.ued_address||"")}<br>${dateLabel(m.created_at)}</div></div>
+  $("reader").innerHTML=`<div class="reader-head"><div class="eyebrow">KISAKU-MAIL MESSAGE</div><h2>${escapeHtml(m.subject||"(件名なし)")}</h2><div class="reader-meta">差出人：${escapeHtml(m.sender?.display_name||m.sender?.ued_address||"")}<br>宛先：${escapeHtml(m.recipient?.display_name||m.recipient?.ued_address||"")}<br>${dateLabel(m.created_at)}</div></div>
   <div class="reader-body">${escapeHtml(m.body||"")}</div>
   <div class="reader-actions"><button class="small-button" id="star-toggle">${m.is_starred?"★ スター解除":"☆ スター"}</button><button class="small-button" id="reply-button">返信</button><button class="small-button" id="delete-button">ゴミ箱へ</button></div>`;
   $("star-toggle").onclick=async()=>{const {error}=await supabase.from("messages").update({is_starred:!m.is_starred}).eq("id",id);if(error)alert(error.message);else{m.is_starred=!m.is_starred;renderList();openMessage(id);}};
@@ -100,7 +100,7 @@ async function openMessage(id){
 function emptyReader(){return `<div class="empty-reader"><div class="empty-icon">✉</div><h3>メッセージを選択</h3><p>一覧からメッセージを選ぶと、ここに内容が表示されます。</p></div>`;}
 function updateComposeKind(){
   const external=$("compose-kind").value==="external";
-  $("compose-to-label").firstChild.textContent=external?"宛先（外部メールアドレス）":"宛先（UED ID）";
+  $("compose-to-label").firstChild.textContent=external?"宛先（外部メールアドレス）":"宛先（ユーザーID）";
   $("compose-to").placeholder=external?"name@example.com":"例：member_01";
   $("compose-to").type=external?"email":"text";
   $("compose-send").textContent=external?"外部へ送信":"送信";
@@ -116,7 +116,7 @@ function openCompose(seed={}){
 async function recipientId(address){
   const {data,error}=await supabase.rpc("ued_find_recipient",{address:address.trim().toLowerCase()});
   if(error)throw error;
-  if(!data)throw new Error("そのUED IDは見つかりません。ユーザー名を確認してください。");
+  if(!data)throw new Error("そのユーザーIDは見つかりません。ユーザー名を確認してください。");
   return data;
 }
 async function saveMessage(asDraft){
@@ -136,11 +136,11 @@ async function saveMessage(asDraft){
   }
   let recipient_id=null;
   if(address)recipient_id=await recipientId(address);
-  if(!asDraft&&!recipient_id)throw new Error("宛先のUED IDを確認できません。");
+  if(!asDraft&&!recipient_id)throw new Error("宛先のユーザーIDを確認できません。");
   const payload={sender_id:state.user.id,recipient_id,subject,body,is_draft:asDraft};
   const {error}=await supabase.from("messages").insert(payload);
   if(error)throw error;
-  showMessage($("compose-status"),asDraft?"下書きを保存しました。":"UEDメンバーに送信しました。",true);
+  showMessage($("compose-status"),asDraft?"下書きを保存しました。":"kisaku-Mailユーザーに送信しました。",true);
   if(!asDraft){$("compose-dialog").close();if(state.folder==="sent")await loadMessages();}
   else if(state.folder==="drafts")await loadMessages();
 }
