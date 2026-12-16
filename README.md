@@ -1,8 +1,8 @@
-# UED PRO — User Email Desk
+# kisaku-Mail — 独自ドメイン対応メールサービス
 
-UED is a responsive web mail desk with two separate channels:
+kisaku-Mail is a responsive web mail application with two separate channels:
 
-- **UED internal messages**: messages between approved UED members.
+- **Internal kisaku-Mail messages**: messages between approved UED members.
 - **External email adapter**: inbound mail through a Resend receiving address and outbound mail through the Resend API.
 
 The project is designed to keep the browser free of provider secrets. External mail is handled by Supabase Edge Functions and stored in Supabase Postgres with Row Level Security.
@@ -20,7 +20,7 @@ The project is designed to keep the browser free of provider secrets. External m
 
 - Responsive layout for phone, tablet, and desktop.
 - Supabase Auth login.
-- UED internal inbox, sent, starred, drafts, trash, search, reply, read state, and deletion.
+- kisaku-Mail internal inbox, sent, starred, drafts, trash, search, reply, read state, and deletion.
 - Separate external inbox and external sent folders.
 - External email compose mode (plain text), reply, star, read state, and delete.
 - Supabase Edge Function for authenticated outbound requests.
@@ -161,3 +161,8 @@ Publish the repository folder through GitHub Pages. The default `username.github
 - Avoid storing sensitive personal documents or passwords in UED.
 - Use strong unique passwords, enable account protections, and periodically review access.
 - The UED operator can access stored email content. Only connect a mailbox if the operator and hosting arrangements are trusted.
+
+
+## Custom domain for kisaku-Mail
+
+The final email domain has not yet been selected. Do not create a `CNAME` file or change DNS records until the domain owner has registered a domain and confirmed its exact spelling. After that, configure the domain's DNS records with the mail provider (MX and any required SPF, DKIM, and DMARC records), verify the sending domain in the provider dashboard, and add the exact website hostname to GitHub Pages only if a custom website URL is also desired. The website domain and email domain may be different. A domain purchase and provider account must be managed by an adult account holder if required by the provider's age or payment terms.
