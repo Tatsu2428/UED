@@ -68,7 +68,9 @@
   <dialog id="compose-dialog" class="dialog">
     <form id="compose-form" method="dialog">
       <div class="dialog-head"><div><div class="eyebrow">NEW MESSAGE</div><h2>新規メッセージ</h2></div><button type="button" id="compose-close" class="icon-button" aria-label="閉じる">×</button></div>
-      <label>宛先（kisaku-Mail ID）<input id="compose-to" required placeholder="例：member_01"></label>
+      <label>宛先（kisaku-Mail ID）<input id="compose-to" list="recipient-options" required autocomplete="off" placeholder="IDまたは表示名で検索"></label>
+      <datalist id="recipient-options"></datalist>
+      <p class="fineprint">登録済みユーザーのIDまたは表示名を2文字以上入力すると候補が表示されます。</p>
       <label>件名<input id="compose-subject" maxlength="180" required placeholder="件名"></label>
       <label>本文<textarea id="compose-body" rows="9" maxlength="30000" required placeholder="メッセージを入力"></textarea></label>
       <div id="compose-status" class="message" role="status"></div>
