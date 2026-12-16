@@ -5,6 +5,8 @@ kisaku-Mail is a private messaging application. Users can send messages only to 
 ## Features
 - Supabase Auth login (administrator-provisioned accounts)
 - Internal kisaku-Mail user IDs (not email addresses)
+- Supports any number of registered users; there is no two-user limit
+- Send messages to any active member by their unique kisaku-Mail ID
 - Inbox, sent, starred, drafts, and trash
 - Reply, search, read status, and soft delete
 - Row Level Security for user-specific messages
